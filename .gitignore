@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Environments / caches
+.venv/
+.uvcache/
+node_modules/
+
+# Generated artefacts (datasets and checkpoints are transferred explicitly)
+artifacts/
+web/dist/
+.cache/
+
+# Local IDE settings
+.openidea/
+
+# OS
+.DS_Store
+Thumbs.db

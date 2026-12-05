@@ -1,0 +1,142 @@
+name: strong_sea
+seed: 426
+geomag:
+  total_field_nt: 50000.0
+  inclination_deg: 55.0
+  declination_deg: -6.0
+  latitude_deg: 36.0
+  longitude_deg: 120.5
+trajectory:
+  altitude_m: 150.0
+  speed_m_s: 80.0
+  heading_deg: 45.0
+  cpa_m: 200.0
+  measurement_half_length_m: 3000.0
+  sample_rate_hz: 10.0
+  turbulence_deg: 2.0
+  calibration:
+    enabled: true
+    duration_s: 120.0
+    pitch_amplitude_deg: 6.0
+    roll_amplitude_deg: 12.0
+    yaw_amplitude_deg: 10.0
+    manoeuvre_period_s: 20.0
+target:
+  shape: auto
+  length_m: 20.0
+  width_m: 10.0
+  height_m: 10.0
+  depth_m: 60.0
+  susceptibility: 300.0
+  steel_fraction: 0.1
+  remanence_q: 0.1
+  remanence_direction: random
+  long_axis_bearing_deg: 0.0
+  long_axis_dip_deg: 0.0
+  n_array: 5
+  moment_override_am2: null
+aircraft:
+  preset: realistic
+  permanent_nt:
+  - 150.0
+  - 80.0
+  - 120.0
+  induced:
+  - - 0.05
+    - 0.02
+    - 0.01
+  - - 0.02
+    - 0.04
+    - 0.01
+  - - 0.01
+    - 0.02
+    - 0.03
+  eddy:
+  - - 0.002
+    - 0.001
+    - 0.0005
+  - - 0.001
+    - 0.0015
+    - 0.0008
+  - - 0.0005
+    - 0.0008
+    - 0.001
+  eddy_lag_s: 1.0
+wave:
+  enabled: true
+  wind_speed_m_s: 18.0
+  direction_deg: 90.0
+  spectrum: pierson_moskowitz
+  swell_amplitude_m: 1.2
+  swell_period_s: 16.0
+  conductivity_s_m: 4.0
+  f_min_hz: 0.01
+  f_max_hz: 0.5
+  n_omega: 160
+  n_theta: 24
+  scale: 1.0
+diurnal:
+  enabled: true
+  amplitude_nt: 20.0
+  peak_time_h: 10.5
+  width_h: 2.6
+  secondary_amplitude_nt: -8.0
+  secondary_peak_time_h: 15.0
+  secondary_width_h: 3.0
+  trend_nt_per_h: 0.0
+  station_noise_nt: 0.2
+  start_local_time_h: 9.0
+sensor:
+  noise_std_nt: 0.05
+  bandwidth_hz: 5.0
+  quantisation_nt: 0.0
+  misalignment_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  bias_nt:
+  - 0.0
+  - 0.0
+  - 0.0
+  scale_error:
+  - 1.0
+  - 1.0
+  - 1.0
+denoise:
+  order:
+  - diurnal
+  - tl
+  - wave
+  tl_enabled: true
+  tl_lambda: 1.0e-06
+  tl_terms: 18
+  tl_fit_source: auto
+  diurnal_enabled: true
+  diurnal_model: gaussian
+  wave_enabled: true
+  wave_reference: surface
+  wave_lms_mu: 0.01
+  wave_lms_taps: 32
+detection:
+  method: obf
+  channel: scalar
+  obf:
+    window_sigma: 4.0
+    tau_bank:
+    - 0.4
+    - 0.55
+    - 0.75
+    - 1.0
+    - 1.35
+    - 1.8
+    - 2.4
+    tau_source: auto
+    pfa: 0.001
+    use_cfar: true
+    min_separation_s: 5.0
+  ml_model_path: artifacts/cnn_mad.pt
+  ml_window: 512
+  ml_threshold: 0.5
+snr:
+  mode: none
+  target_raw_db: -20.0
